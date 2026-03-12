@@ -3,9 +3,20 @@
 # Exit on errors
 set -e
 
-# Check we got some argument
+# Default voice
+voice="azelma"
+
+# If first arg is a recognized voice, use it and consume it
+case "$1" in
+  alba|azelma|cosette|eponine|fantine|javert|jean|marius)
+    voice="$1"
+    shift
+    ;;
+esac
+
+# Ensure we still have text to speak
 if [ "$#" -lt 1 ]; then
-  echo "Usage: speak <text>"
+  echo "Usage: speak [voice] <text>"
   exit 1
 fi
 
@@ -16,7 +27,7 @@ docker run --rm \
   speaking-computer \
   generate \
   --output-path "/data/tts.wav" \
-  --voice azelma \
+  --voice "$voice" \
   --text "$*"
 
 # Play it with VLC

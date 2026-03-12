@@ -12,7 +12,15 @@ RUN uv tool install pocket-tts
 RUN mkdir -p /opt/hf-cache
 
 # Warm up once during build so required HF assets are baked into the image and runtime skips downloads.
+# Cycle through all the available voices here.
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice alba --text "warmup"
 RUN pocket-tts generate --output-path /tmp/warmup.wav --voice azelma --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice cosette --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice eponine --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice fantine --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice javert --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice jean --text "warmup"
+RUN pocket-tts generate --output-path /tmp/warmup.wav --voice marius --text "warmup"
 
 # Remove warmup output after cache priming.
 RUN rm -f /tmp/warmup.wav

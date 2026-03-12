@@ -14,5 +14,16 @@ First build the Docker image using `build` script.
 Then add `speak` to your $PATH and run:
 
 ```
-$ speak 'Hello World!'
+$ speak [model] <text-to-speak>
 ```
+
+The `model` argument is optional. Possible models:
+
+* alba
+* azelma (default)
+* cosette
+* eponine
+* fantine
+* javert
+* jean
+* marius
