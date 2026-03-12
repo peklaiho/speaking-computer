@@ -14,10 +14,10 @@ First build the Docker image using `build` script.
 Then add `speak` to your $PATH and run:
 
 ```
-$ speak [model] <text-to-speak>
+$ speak [voice] <text-to-speak>
 ```
 
-The `model` argument is optional. Possible models:
+The `voice` argument is optional. Possible voices:
 
 * alba
 * azelma (default)
