@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Exit on errors
+set -e
+
+# Check we got some argument
+if [ "$#" -lt 1 ]; then
+  echo "Usage: speak <text>"
+  exit 1
+fi
+
+# Create the wav file
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --mount "type=bind,src=$HOME/tmp,dst=/data" \
+  speaking-computer \
+  generate \
+  --output-path "/data/tts.wav" \
+  --voice azelma \
+  --text "$*"
+
+# Play it with VLC
+cvlc --ignore-config --no-loop --no-repeat --play-and-exit "file://$HOME/tmp/tts.wav"
+
+# Delete it
+rm "$HOME/tmp/tts.wav"
